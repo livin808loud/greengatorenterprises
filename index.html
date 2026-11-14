@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Green Gator Enterprises LLC | Box Truck Carrier &amp; Liftgate Delivery — Augusta &amp; CSRA</title>
+<title>Green Gator Enterprises LLC | Box Truck Carrier &amp; Liftgate Delivery | Augusta &amp; CSRA</title>
 <meta name="description" content="Owner operated box truck carrier serving Augusta, Martinez, Evans, Grovetown, Thomson, Waynesboro GA and North Augusta/Aiken SC. 26FT liftgate box truck. LTL, final mile, same day delivery, dedicated routes, 3PL carrier capacity. USDOT and MC active, on time.">
 <link rel="canonical" href="https://greengatorenterprises.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Green Gator Enterprises LLC">
-<meta property="og:title" content="Green Gator Enterprises LLC | Box Truck Carrier & Liftgate Delivery — Augusta & CSRA">
+<meta property="og:title" content="Green Gator Enterprises LLC | Box Truck Carrier & Liftgate Delivery | Augusta & CSRA">
 <meta property="og:description" content="Owner operated 26FT liftgate box truck serving Augusta and the CSRA. LTL, final mile, same day delivery, dedicated routes, and 3PL carrier capacity.">
 <meta property="og:image" content="https://greengatorenterprises.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,8 @@
 <meta name="twitter:image" content="https://greengatorenterprises.com/og-image.jpg">
 
 <link rel="icon" type="image/png" href="gator-logo.png">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{
     --bg:#0a0d0a;
@@ -31,13 +33,25 @@
     --ink-dim:#9aa693;
     --green:#00ff44;
     --green-dim:#0a4a1e;
-    --font-display:'Barlow Condensed',Arial Narrow,sans-serif;
+    --font-display:'Barlow Condensed','Arial Narrow',sans-serif;
     --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     --font-mono:'JetBrains Mono','Courier New',monospace;
   }
+  /* Self-hosted brand fonts (SIL Open Font License, see fonts/LICENSE.txt) */
   @font-face{
-    font-family:'Barlow Condensed';
-    src:local('Barlow Condensed');
+    font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;
+    src:url('fonts/barlow-condensed-700.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
+    src:url('fonts/inter-var.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;
+    src:url('fonts/jetbrains-mono-var.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;scroll-padding-top:40px;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
@@ -132,7 +146,7 @@
   .eyebrow::before{content:'';width:26px;height:1px;background:var(--green);display:inline-block;}
   h1{
     font-family:var(--font-display);font-weight:700;text-transform:uppercase;
-    font-size:clamp(36px,5.6vw,64px);line-height:1;letter-spacing:0.005em;
+    font-size:clamp(40px,7vw,76px);line-height:0.98;letter-spacing:0.005em;
     max-width:1000px;
   }
   h1 span{color:var(--green);}
@@ -211,7 +225,8 @@
     margin-top:40px;border:1px solid var(--panel-line);border-radius:3px;
     overflow:hidden;background:var(--panel);
   }
-  .why-photo img{width:100%;height:auto;display:block;}
+  .why-photo img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;object-position:35% 62%;}
+  @media (min-width:700px){.why-photo img{aspect-ratio:16/7;}}
 
   /* ---------- FAQ ---------- */
   .faq-list{border-top:1px solid var(--panel-line);}
@@ -570,7 +585,7 @@
               <div class="radio-group">
                 <label><input type="checkbox" id="q-weight-estimated" name="Weight is estimated" value="Yes"> Weight is estimated</label>
               </div>
-              <p class="quote-note" id="freight-limits">Equipment limits: 8,800 lbs total freight capacity · 2,500 lbs liftgate capacity · 94″ × 94″ door clearance. For liftgate service, the weight of each individual pallet matters—not just the shipment total. Add individual pallet weights in the notes if known; final fit and loading requirements must be confirmed before booking.</p>
+              <p class="quote-note" id="freight-limits">Equipment limits: 8,800 lbs total freight capacity · 2,500 lbs liftgate capacity · 94″ × 94″ door clearance. For liftgate service, the weight of each individual pallet matters, not just the shipment total. Add individual pallet weights in the notes if known; final fit and loading requirements must be confirmed before booking.</p>
               <div class="form-row">
                 <label>Delivery date (if known)
                   <input type="date" id="q-ddate" name="Delivery date">
@@ -580,7 +595,7 @@
                     <option value="">Choose timing needs</option>
                     <option value="Flexible">Flexible</option>
                     <option value="Appointment-only">Appointment-only</option>
-                    <option value="Mixed — see notes">Mixed — see notes</option>
+                    <option value="Mixed, see notes">Mixed, see notes</option>
                     <option value="Unsure">Unsure</option>
                   </select>
                 </label>
