@@ -785,6 +785,15 @@
   var quoteSuccess = document.getElementById('quoteSuccess');
   var quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
 
+  // Lead tracking: phone, text and email link clicks
+  document.addEventListener('click', function(e){
+    var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
+    if (!link || typeof gtag !== 'function') return;
+    var href = link.getAttribute('href');
+    var name = href.indexOf('tel:') === 0 ? 'phone_click' : href.indexOf('sms:') === 0 ? 'text_click' : 'email_click';
+    gtag('event', name, { link_text: (link.textContent || '').trim().slice(0, 60) });
+  });
+
   quoteForm.addEventListener('submit', function(e){
     e.preventDefault();
 
@@ -810,6 +819,7 @@
       if(response.ok){
         quoteForm.style.display = 'none';
         quoteSuccess.style.display = 'block';
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_id: 'quoteForm' }); }
       } else {
         throw new Error('Submission failed');
       }
